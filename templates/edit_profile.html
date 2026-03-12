@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile - Astro Store{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 style="margin-bottom: 2rem; text-align: center;">Edit Your Profile</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="first_name">First Name</label>
+            <input type="text" name="first_name" id="first_name" value="{{ user.first_name }}">
+        </div>
+        <div class="form-group">
+            <label for="last_name">Last Name</label>
+            <input type="text" name="last_name" id="last_name" value="{{ user.last_name }}">
+        </div>
+        <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" name="location" id="location" value="{{ user.location }}">
+        </div>
+        <div class="form-group">
+            <label for="bio">Bio</label>
+            <textarea name="bio" id="bio" rows="4">{{ user.bio }}</textarea>
+        </div>
+        <button type="submit" class="submit-btn" style="margin-top: 1rem;">Save Changes</button>
+    </form>
+    <p style="text-align: center; margin-top: 1.5rem;">
+        <a href="{% url 'profile' %}" style="color: var(--text-muted); text-decoration: none;">Cancel</a>
+    </p>
+</div>
+{% endblock %}

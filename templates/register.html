@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card glass animate-fade">
+        <h2 class="section-title" style="font-size: 2rem; margin-bottom: 2rem;">Create Account</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <p style="color: var(--secondary); font-size: 0.8rem; margin-top: 5px;">{{ field.errors.0 }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Register Now</button>
+        </form>
+        <p style="text-align: center; margin-top: 2rem; color: var(--text-muted);">
+            Already a member? <a href="{% url 'login' %}" style="color: var(--primary); text-decoration: none;">Login
+                here</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    /* Styling for Django form fields */
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.8rem 1.2rem;
+        background: rgba(15, 23, 42, 0.5) !important;
+        border: 1px solid var(--glass-border) !important;
+        border-radius: 12px !important;
+        color: white !important;
+        outline: none !important;
+    }
+</style>
+{% endblock %}
